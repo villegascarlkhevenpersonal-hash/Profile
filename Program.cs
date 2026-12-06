@@ -14,12 +14,18 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+var imagePath = Path.Combine(
+    builder.Environment.ContentRootPath, "Image");
+
+Directory.CreateDirectory(imagePath);
+
 app.UseStaticFiles(new StaticFileOptions
 {
-    FileProvider = new PhysicalFileProvider(
-        Path.Combine(Directory.GetCurrentDirectory(), "Image")),
+    FileProvider = new PhysicalFileProvider(imagePath),
     RequestPath = "/Image"
 });
+
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
