@@ -1,4 +1,117 @@
 ﻿@page
 @model Profile.Pages.IndexModel
 @{
-}
+	ViewData["Title"] = "MyProfile";
+ }
+    <section>
+        <div class="about-intro">
+
+            <div class="about-text">
+                <p class="eyebrow">01 / About</p>
+                <h1 class="page-title">Web</h1>
+                <h5 class="page-title2">Developer</h5>
+                <p class="lead">
+                    I build responsive, maintainable web applications with C# and ASP.NET Core,
+                    styled with HTML, CSS and Tailwind.
+                </p>
+            </div>
+
+            <div class="avatar">
+                <img src="~/Images/profile.png" alt="Profile" />
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <p class="eyebrow">My story</p>
+        <p class="lead">
+            I'm a third-year student at Asian College of Technology in Cebu City, where C# is the
+            foundation for everything we learn: websites, mobile applications, networking and
+            database management, alongside HTML, CSS and JavaScript. I enjoy turning that range
+            into complete projects, like the inventory management and ordering systems I built
+            for school. I'm looking to keep growing as a web developer and put what I've learned
+            into real-world projects.
+        </p>
+    </section>
+
+    <section class="skills-section">
+        <p class="eyebrow">Skills</p>
+        <h2 class="section-title">What I work with</h2>
+
+        <div class="skills-grid">
+
+            <article class="skill-card">
+                <h3>Backend</h3>
+                <p>Building server-side logic and data-driven pages.</p>
+                <ul class="tags">
+                    <li>C#</li>
+                    <li>ASP.NET Core</li>
+                    <li>Razor Pages</li>
+                </ul>
+            </article>
+
+            <article class="skill-card">
+                <h3>Frontend</h3>
+                <p>Responsive interfaces that match the design.</p>
+                <ul class="tags">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Tailwind CSS</li>
+                </ul>
+            </article>
+
+            <article class="skill-card">
+                <h3>Database</h3>
+                <p>Designing tables and writing queries to store and retrieve data.</p>
+                <ul class="tags">
+                    <li>MySQL</li>
+                </ul>
+            </article>
+
+            <article class="skill-card">
+                <h3>Mobile &amp; Networking</h3>
+                <p>Coursework in mobile application development and networking.</p>
+                <ul class="tags">
+                    <li>Mobile apps</li>
+                    <li>Networking</li>
+                </ul>
+            </article>
+
+            <article class="skill-card">
+                <h3>Design</h3>
+                <p>Planning layouts and interfaces before building them.</p>
+                <ul class="tags">
+                    <li>UI Design</li>
+                </ul>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="education-section">
+        <p class="eyebrow">Education</p>
+        <h2 class="section-title">Where I'm studying</h2>
+
+        <ol class="timeline">
+            <li class="timeline-item">
+                <p class="timeline-date">2023 &ndash; Present</p>
+                <h3>Asian College of Technology</h3>
+                <p class="timeline-sub">Cebu City Main Campus &middot; BSIT, 3rd year</p>
+                <p>
+                    A C#-focused program that covers the full stack of building software,
+                    from the interface to the database.
+                </p>
+                <ul class="tags">
+                    <li>C#</li>
+                    <li>Websites</li>
+                    <li>Mobile apps</li>
+                    <li>Networking</li>
+                    <li>Database management</li>
+                    <li>HTML &amp; CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
