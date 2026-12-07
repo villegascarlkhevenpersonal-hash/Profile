@@ -1,0 +1,8 @@
+﻿/* ============ Projects.css: projects page ============ */
+
+.notavailable {
+    font-family: system-ui, sans-serif;
+    color: var(--text);
+    line-height: 15;
+    text-align: center;
+}

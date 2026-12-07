@@ -1,0 +1,75 @@
+﻿/* ============ Home.css: hero on the home page (new file) ============ */
+
+#hero {
+    padding: 6rem 0 5rem;
+}
+
+.hero-status {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+.hero-title {
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 2rem;
+}
+
+    .hero-title span {
+        color: var(--accent);
+    }
+
+.hero-text {
+    max-width: 40rem;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    opacity: 0.8;
+    margin-bottom: 2.5rem;
+}
+
+    .hero-text strong {
+        color: var(--text);
+    }
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem 3rem;
+}
+
+    .hero-stats strong {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 1.5rem;
+    }
+
+    .hero-stats span {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.55;
+    }

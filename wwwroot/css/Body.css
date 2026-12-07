@@ -1,0 +1,171 @@
+﻿/* ============ Body.css: variables, reset and shared styles ============ */
+
+/* ---------- Variables: change these to restyle quickly ---------- */
+:root {
+    --bg: #0a0c10;
+    --surface: #11141b;
+    --text: #eef1f4;
+    --accent: #F59E7B;
+    --accent-ink: #0a0c10;
+    --line: rgba(255, 255, 255, 0.1);
+    --max-width: 1100px;
+    --side-space: clamp(1.5rem, 6vw, 4rem);
+    --header-height: 72px;
+    --font-mono: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+    color-scheme: dark;
+}
+
+/* ---------- Reset / base ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--accent);
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+/* Subtle glow + faint vertical grid behind everything */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(60rem 32rem at 12% -8%, rgba(245, 158, 123, 0.12), transparent 60%), radial-gradient(50rem 30rem at 100% 8%, rgba(70, 150, 170, 0.10), transparent 60%), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 72px 100%;
+}
+
+/* ---------- Page layout ---------- */
+main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--side-space);
+}
+
+section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.page-title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+}
+
+.lead {
+    max-width: 40rem;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    opacity: 0.8;
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+        background: var(--text);
+        color: var(--bg);
+    }
+
+.btn-outline {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+    .btn-outline:hover, .btn-outline:focus-visible {
+        border-color: var(--accent);
+    }
+
+/* ---------- Tags (used on About and Projects) ---------- */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+    .tags li {
+        padding: 0.3rem 0.7rem;
+        border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+    }
+
+/* ---------- Back to top ---------- */
+.to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+    .to-top.visible {
+        visibility: visible;
+        opacity: 1;
+    }

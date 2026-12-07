@@ -1,0 +1,254 @@
+﻿/* ============ AboutMe.css: intro + photo, skills, education ============ */
+
+/* ---------- Intro + circular photo ---------- */
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr auto; /* text left, photo right */
+    align-items: center;
+    gap: 3rem;
+}
+
+.about-text .page-title {
+    margin-bottom: 0;
+}
+
+.page-title2 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+}
+
+.avatar {
+    position: relative;
+    width: clamp(200px, 28vw, 320px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--accent);
+    background: var(--surface);
+    box-shadow: 0 20px 60px rgba(245, 158, 123, 0.2);
+}
+
+    .avatar img {
+        display: block;
+        object-position: center 15%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .avatar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #000;
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+/* ---------- Skills ---------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.skill-card {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+    .skill-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+    }
+
+    .skill-card h3 {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+    }
+
+    .skill-card p {
+        opacity: 0.75;
+        margin-bottom: 1.25rem;
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-card {
+        transition: none;
+    }
+
+        .skill-card:hover {
+            transform: none;
+        }
+}
+
+/* ---------- Education timeline ---------- */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 1px solid var(--line);
+    list-style: none;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+}
+
+    .timeline-item:last-child {
+        padding-bottom: 0;
+    }
+
+    /* the dot on the line */
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: calc(-2rem - 5.5px);
+        top: 0.45rem;
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(245, 158, 123, 0.6);
+    }
+
+.timeline-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.timeline-item h3 {
+    font-size: 1.35rem;
+    margin: 0.35rem 0 0.15rem;
+}
+
+.timeline-sub {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 1rem;
+}
+
+.timeline-item > p:not(.timeline-date):not(.timeline-sub) {
+    max-width: 40rem;
+    opacity: 0.8;
+}
+
+.timeline-item .tags {
+    margin-top: 1.25rem;
+}
+
+
+@media (max-width: 700px) {
+    .about-intro {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .avatar {
+        order: -1;
+        width: 200px;
+    }
+}
+
+/* ---------- Sliding text (not used right now, delete if you like) ---------- */
+.text-slider {
+    display: grid;
+    overflow: hidden;
+}
+
+    .text-slider .slide {
+        grid-area: 1 / 1;
+        transform: translateX(100%); 
+        opacity: 0;
+        transition: transform 0.7s ease, opacity 0.7s ease;
+    }
+
+        .text-slider .slide.is-active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .text-slider .slide.is-leaving {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+
+
+.about-text {
+    overflow: hidden; 
+}
+
+    .about-text .page-title { 
+        animation: slide-from-left 0.9s ease-out both;
+    }
+
+    .about-text .page-title2 { 
+        animation: slide-from-right 0.9s ease-out 0.15s both;
+    }
+
+    .about-text .lead { 
+        animation: fade-in 0.9s ease-out 0.4s both;
+    }
+
+@keyframes slide-from-left {
+    from {
+        opacity: 0;
+        transform: translateX(-120px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-from-right {
+    from {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-text .page-title,
+    .about-text .page-title2,
+    .about-text .lead {
+        animation: none;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .text-slider .slide {
+        transition: none;
+    }
+}

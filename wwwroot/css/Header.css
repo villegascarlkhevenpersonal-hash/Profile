@@ -1,0 +1,98 @@
+﻿/* ============ Header.css: top bar and navigation ============ */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 clamp(1.5rem, 5vw, 4rem) 0 1.5rem;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    position: relative;
+    padding-left: 0.9rem; /* gap between bar and name */
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text);
+}
+
+    .logo::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 4px;
+        height: 30px;
+        transform: translateY(-50%);
+        background: var(--accent);
+    }
+
+.nav ul {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+}
+
+.nav a {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+    opacity: 0.8;
+}
+
+    .nav a:hover, .nav a:focus-visible {
+        opacity: 1;
+    }
+
+    .nav a.active {
+        color: var(--accent);
+        opacity: 1;
+    }
+
+    /* Contact as an outlined button */
+    .nav a.nav-cta {
+        display: inline-block;
+        padding: 0.65rem 1.1rem;
+        border: 1px solid color-mix(in srgb, var(--text) 35%, transparent);
+    }
+
+        .nav a.nav-cta:hover, .nav a.nav-cta:focus-visible {
+            border-color: var(--accent);
+        }
+
+        .nav a.nav-cta.active {
+            border-color: var(--accent);
+        }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+    .site-header {
+        flex-direction: column;
+        height: auto;
+        padding: 0.75rem 1.5rem;
+        gap: 0.5rem;
+    }
+
+    .nav ul {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    html {
+        scroll-padding-top: 110px;
+    }
+}
