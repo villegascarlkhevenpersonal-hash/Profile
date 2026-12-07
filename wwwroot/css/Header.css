@@ -1,5 +1,4 @@
-﻿/* ============ Header.css: top bar and navigation ============ */
-
+﻿
 .site-header {
     position: sticky;
     top: 0;
@@ -17,7 +16,7 @@
 
 .logo {
     position: relative;
-    padding-left: 0.9rem; /* gap between bar and name */
+    padding-left: 0.9rem;
     font-family: var(--font-mono);
     font-weight: 700;
     font-size: 0.95rem;
@@ -27,6 +26,11 @@
     color: var(--text);
 }
 
+
+    .logo:hover,
+    .nav a:hover {
+        color: var(--accent);
+    }
     .logo::before {
         content: "";
         position: absolute;
@@ -38,6 +42,7 @@
         background: var(--accent);
     }
 
+   
 .nav ul {
     display: flex;
     align-items: center;
@@ -62,7 +67,6 @@
         opacity: 1;
     }
 
-    /* Contact as an outlined button */
     .nav a.nav-cta {
         display: inline-block;
         padding: 0.65rem 1.1rem;
